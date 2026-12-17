@@ -21,4 +21,6 @@
     <string name="drawer_close">Close menu</string>
     <string name="nav_header_user">User</string>
     <string name="nav_header_image">User photo</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="telefono">telefono</string>
 </resources>

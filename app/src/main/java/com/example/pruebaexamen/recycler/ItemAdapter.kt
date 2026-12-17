@@ -11,6 +11,7 @@ class ItemAdapter(
         fun bind(item: Item) {
             binding.tvTitulo.text = item.titulo
             binding.tvDescripcion.text = item.descripcion
+            binding.tvPrueba.text = item.prueba
         }
     }
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ItemViewHolder {

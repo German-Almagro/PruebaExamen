@@ -32,6 +32,18 @@ class LoginViewModel : ViewModel() {
             nuevo.copy(isLoginEnabled = isFormValid(nuevo))
         }
     }
+
+    fun onTelefonoChanged(telefono: String) {
+        _uiState.update { state ->
+            val nuevo = state.copy(
+                telefono = telefono,
+                telefonoError = validateTelefono(telefono)
+            )
+            nuevo.copy(isLoginEnabled = isFormValid(nuevo))
+        }
+    }
+
+
     fun onLoginClicked() {
         val state = _uiState.value
         if (!state.isLoginEnabled || state.isLoading) return
@@ -64,8 +76,17 @@ class LoginViewModel : ViewModel() {
             else -> null
         }
     }
+
+    private fun validateTelefono(telefono: String): Int? {
+        return when {
+            telefono.isEmpty() -> null
+            telefono.length < 9 -> R.string.error_password_too_short
+            else -> null
+        }
+    }
     private fun isFormValid(state: LoginUiState): Boolean {
         return state.email.isNotBlank() && state.emailError == null &&
-                state.password.isNotBlank() && state.passwordError == null
+                state.password.isNotBlank() && state.passwordError == null &&
+                state.telefono.isNotBlank() && state.telefonoError == null
     }
 }

@@ -36,6 +36,7 @@ class LoginFragment : Fragment() {
                         binding.tilEmail.error = state.emailError?.let { getString(it) }
                         binding.tilPassword.error = state.passwordError?.let { getString(it) }
                         binding.btnLogin.isEnabled = state.isLoginEnabled && !state.isLoading
+                        binding.tiltelefono.error = state.telefonoError?.let { getString(it) }
                     }
                 }
                 launch {
@@ -64,6 +65,11 @@ class LoginFragment : Fragment() {
         binding.etPassword.doOnTextChanged { text, _, _, _ ->
             viewModel.onPasswordChanged(text.toString())
         }
+        binding.ettelefono.doOnTextChanged { text, _,
+                                             _, _ ->
+            viewModel.onTelefonoChanged(text.toString())
+        }
+
         binding.btnLogin.setOnClickListener {
             viewModel.onLoginClicked()
         }

@@ -6,10 +6,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 class ListViewModel : ViewModel() {
     private val items = listOf(
-        Item(1, "Camiseta", "Algodón 100%"),
-        Item(2, "Pantalón", "Vaquero clásico"),
-        Item(3, "Zapatillas", "Para correr"),
-        Item(4, "Chaqueta", "De cuero")
+        Item(1, "Camiseta", "Algodón 100%", "prueba1"),
+        Item(2, "Pantalón", "Vaquero clásico", "prueba2"),
+        Item(3, "Zapatillas", "Para correr","prueba4"),
+        Item(4, "Chaqueta", "De cuero","prueba4")
     )
     private var searchText = ""
     private var ascending = true
