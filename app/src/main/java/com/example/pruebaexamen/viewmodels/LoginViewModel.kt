@@ -3,19 +3,17 @@ import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.pruebaexamen.R
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 class LoginViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
-    private val _uiEvent = Channel<LoginUiEvent>()
-    val uiEvent = _uiEvent.receiveAsFlow()
+    private val _uiEvent = MutableStateFlow<LoginUiEvent?>(null)
+    val uiEvent: StateFlow<LoginUiEvent?> = _uiEvent.asStateFlow()
     fun onEmailChanged(email: String) {
         _uiState.update { state ->
             val nuevo = state.copy(
@@ -43,11 +41,14 @@ class LoginViewModel : ViewModel() {
             val ok = state.email == "admin@test.com" && state.password == "123456"
             _uiState.update { it.copy(isLoading = false) }
             if (ok) {
-                _uiEvent.send(LoginUiEvent.NavigateToList)
+                _uiEvent.value = LoginUiEvent.NavigateToList
             } else {
-                _uiEvent.send(LoginUiEvent.ShowError(R.string.error_invalid_credentials))
+                _uiEvent.value = LoginUiEvent.ShowError(R.string.error_invalid_credentials)
             }
         }
+    }
+    fun onEventHandled() {
+        _uiEvent.value = null
     }
     private fun validateEmail(email: String): Int? {
         return when {

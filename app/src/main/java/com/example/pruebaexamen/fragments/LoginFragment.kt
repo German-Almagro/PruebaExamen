@@ -42,14 +42,17 @@ class LoginFragment : Fragment() {
                     viewModel.uiEvent.collect { event ->
                         when (event) {
                             is LoginUiEvent.NavigateToList -> {
+                                viewModel.onEventHandled()
                                 findNavController()
                                     .navigate(R.id.action_loginFragment_to_listFragment)
                             }
                             is LoginUiEvent.ShowError -> {
+                                viewModel.onEventHandled()
                                 Toast.makeText(
                                     requireContext(), event.messageResId, Toast.LENGTH_SHORT
                                 ).show()
                             }
+                            null -> {}
                         }
                     }
                 }
@@ -70,3 +73,4 @@ class LoginFragment : Fragment() {
         _binding = null
     }
 }
+
