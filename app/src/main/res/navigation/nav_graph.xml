@@ -16,5 +16,5 @@
 
     <fragment
         android:id="@+id/listFragment"
-        android:name="com.example.examen26_27.fragments.ListFragment" />
+        android:name="com.example.pruebaexamen.fragments.ListFragment" />
 </navigation>
